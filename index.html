@@ -86,15 +86,18 @@
 
           <input
             type="text"
+            id="city-input"
             placeholder="e.g. Safi, Casablanca, Marrakech"
             class="border border-[#DCE5D8] rounded-lg px-4 py-3 w-full outline-none focus:ring-2 focus:ring-[#43865C] focus:border-[#43865C]"
           />
 
           <button
+            id="search-weather-btn"
             class="bg-[#174D38] text-white px-6 py-3 rounded-lg mt-3 hover:bg-[#43865C] transition-colors duration-200 w-full md:w-auto"
           >
             Search
           </button>
+          <div id="weather-result" class="mt-6"></div>
         </div>
       </section>
 
@@ -118,6 +121,36 @@
           <p class="text-sm text-[#71816F] mt-2">
             Manage your nursery inventory and keep track of your plants.
           </p>
+
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search plants..."
+            class="w-full mt-4 p-3 border border-[#D5DED1] rounded-lg outline-none focus:ring-2 focus:ring-[#43865C]"
+          />
+
+          <select
+            id="category-filter"
+            class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
+          >
+            <option value="">All categories</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d’intérieur">Plante d’intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+          </select>
+
+          <select
+            id="sort-filter"
+            class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
+          >
+            <option value="">Default order</option>
+            <option value="name-asc">Name: A - Z</option>
+            <option value="name-desc">Name: Z - A</option>
+            <option value="price">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="quantity">Quantity: Low to High</option>
+            <option value="quantity-desc">Quantity: High to Low</option>
+          </select>
 
           <div
             id="plants-container"
@@ -201,14 +234,12 @@
 
                 <select
                   id="plant-category"
-                  class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
+                  class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
                 >
-                  <option value="">Select a category</option>
-                  <option value="Plante d'intérieur">Indoor Plant</option>
-                  <option value="Aromatique">Aromatic Plant</option>
-                  <option value="Arbre fruitier">Fruit Tree</option>
-                  <option value="Plante ornementale">Ornamental Plant</option>
-                  <option value="Succulente">Succulent</option>
+                  <option value="">Select category</option>
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="Plante d’intérieur">Plante d’intérieur</option>
+                  <option value="Arbre fruitier">Arbre fruitier</option>
                   <option value="Other">Other</option>
                 </select>
 
@@ -238,6 +269,8 @@
                   <option value="Soleil">Soleil</option>
                   <option value="Mi-ombre">Mi-ombre</option>
                   <option value="Ombre">Ombre</option>
+                  <option value="Plein soleil">Plein soleil</option>
+                  <option value="Lumière indirecte">Lumière indirecte</option>
                 </select>
               </div>
 
@@ -268,7 +301,7 @@
                   Price (DH)
                 </label>
                 <input
-                  type="number"
+                  type="text"
                   id="plant-price"
                   min="0"
                   step="0.01"
@@ -287,7 +320,7 @@
                   Quantity
                 </label>
                 <input
-                  type="number"
+                  type="text"
                   id="plant-quantity"
                   min="0"
                   step="1"
