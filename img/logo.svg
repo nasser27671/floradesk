@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="greenLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A" />
+      <stop offset="100%" stop-color="#2E7D32" />
+    </linearGradient>
+  </defs>
+
+  
+
+  
+  <g transform="translate(40, 40)">
+    
+    <path d="M140 380H292" stroke="#2E7D32" stroke-width="24" stroke-linecap="round" />
+    
+    
+    <path d="M216 380V250" stroke="#4CAF50" stroke-width="20" stroke-linecap="round" />
+    
+    
+    <path d="M216 250C216 250 140 210 120 130C100 50 190 30 250 80C310 130 350 210 350 210C350 210 280 270 216 250Z" fill="url(#greenLeaf)" />
+    
+    
+    <path d="M216 250C216 250 250 180 300 130" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.6" />
+  </g>
+</svg>

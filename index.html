@@ -1,51 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FloraDesk</title>
+    <link rel="icon" type="image/svg+xml" href="./img/logo.svg">
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
   <body class="bg-[#F4F6EF] text-[#203D2C] min-h-screen">
-    <!-- Header -->
+    <!-- En-tête -->
 
     <header
       class="flex flex-col gap-4 items-center md:flex-row md:justify-between px-4 py-6 md:px-8"
     >
       <h1 class="text-2xl font-bold text-[#174D38]">FloraDesk</h1>
-      <p class="text-sm text-[#71816F]">Plant Nursery Management</p>
+      <p class="text-sm text-[#71816F]">Gestion de pépinière</p>
 
       <nav class="flex items-center gap-5 md:gap-8">
         <a
           class="text-sm font-medium text-[#43865C] hover:text-[#174D38] py-2 transition-colors"
           href="#dashboard"
-          >Dashboard</a
+          >Tableau de bord</a
         >
         <a
           class="text-sm font-medium text-[#43865C] hover:text-[#174D38] py-2 transition-colors"
           href="#plants"
-          >Plants</a
+          >Plantes</a
         >
         <a
           class="text-sm font-medium text-[#43865C] hover:text-[#174D38] py-2 transition-colors"
           href="#weather"
-          >Weather</a
+          >Météo</a
         >
       </nav>
     </header>
 
     <main class="max-w-7xl mx-auto">
-      <!-- Dashboard -->
+      <!-- Tableau de bord -->
 
       <section class="px-4 py-8 md:px-8 md:py-10" id="dashboard">
-        <h2 class="text-3xl font-bold text-[#174D38] mb-8">Dashboard</h2>
+        <h2 class="text-3xl font-bold text-[#174D38] mb-8">Tableau de bord</h2>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
             class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
           >
-            <h3 class="text-sm font-medium text-[#71816F]">Total Plants</h3>
+            <h3 class="text-sm font-medium text-[#71816F]">Total des plantes</h3>
             <p id="total-plants" class="text-3xl font-bold text-[#174D38] mt-3">
               0
             </p>
@@ -54,7 +55,7 @@
           <div
             class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
           >
-            <h3 class="text-sm font-medium text-[#71816F]">Total Units</h3>
+            <h3 class="text-sm font-medium text-[#71816F]">Quantité totale</h3>
             <p id="total-units" class="text-3xl font-bold text-[#174D38] mt-3">
               0
             </p>
@@ -63,7 +64,7 @@
           <div
             class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
           >
-            <h3 class="text-sm font-medium text-[#71816F]">Inventory Value</h3>
+            <h3 class="text-sm font-medium text-[#71816F]">Valeur du stock</h3>
             <p
               id="inventory-value"
               class="text-3xl font-bold text-[#174D38] mt-3"
@@ -74,20 +75,20 @@
         </div>
       </section>
 
-      <!-- Weather -->
+      <!-- Météo -->
 
       <section id="weather" class="px-4 py-8 md:px-8 md:py-10">
-        <h2 class="text-2xl font-bold text-[#174D38] mb-6">Weather</h2>
+        <h2 class="text-2xl font-bold text-[#174D38] mb-6">Météo</h2>
 
         <div class="bg-white rounded-2xl shadow-sm p-6 max-w-3xl space-y-3">
           <p class="text-sm text-[#71816F] mb-4">
-            Enter your city to check the weather
+            Saisissez le nom de votre ville pour consulter la météo
           </p>
 
           <input
             type="text"
             id="city-input"
-            placeholder="e.g. Safi, Casablanca, Marrakech"
+            placeholder="Ex. : Safi, Casablanca, Marrakech"
             class="border border-[#DCE5D8] rounded-lg px-4 py-3 w-full outline-none focus:ring-2 focus:ring-[#43865C] focus:border-[#43865C]"
           />
 
@@ -95,37 +96,37 @@
             id="search-weather-btn"
             class="bg-[#174D38] text-white px-6 py-3 rounded-lg mt-3 hover:bg-[#43865C] transition-colors duration-200 w-full md:w-auto"
           >
-            Search
+            Rechercher
           </button>
           <div id="weather-result" class="mt-6"></div>
         </div>
       </section>
 
-      <!-- Plants -->
+      <!-- Plantes -->
 
       <section id="plants" class="px-4 py-8 md:px-8 md:py-10">
         <div class="bg-white rounded-2xl shadow-sm p-6">
           <div
             class="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center"
           >
-            <h2 class="text-2xl font-bold text-[#174D38]">My Plants</h2>
+            <h2 class="text-2xl font-bold text-[#174D38]">Mes plantes</h2>
 
             <button
               id="add-plant-btn"
               class="bg-[#174D38] text-white px-5 py-3 rounded-lg hover:bg-[#43865C] transition-colors duration-200"
             >
-              + Add Plant
+              + Ajouter une plante
             </button>
           </div>
 
           <p class="text-sm text-[#71816F] mt-2">
-            Manage your nursery inventory and keep track of your plants.
+            Gérez le stock de votre pépinière et suivez vos plantes.
           </p>
 
           <input
             type="text"
             id="search-input"
-            placeholder="Search plants..."
+            placeholder="Rechercher une plante..."
             class="w-full mt-4 p-3 border border-[#D5DED1] rounded-lg outline-none focus:ring-2 focus:ring-[#43865C]"
           />
 
@@ -133,7 +134,7 @@
             id="category-filter"
             class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
           >
-            <option value="">All categories</option>
+            <option value="">Toutes les catégories</option>
             <option value="Aromatique">Aromatique</option>
             <option value="Plante d’intérieur">Plante d’intérieur</option>
             <option value="Arbre fruitier">Arbre fruitier</option>
@@ -143,13 +144,13 @@
             id="sort-filter"
             class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
           >
-            <option value="">Default order</option>
-            <option value="name-asc">Name: A - Z</option>
-            <option value="name-desc">Name: Z - A</option>
-            <option value="price">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="quantity">Quantity: Low to High</option>
-            <option value="quantity-desc">Quantity: High to Low</option>
+            <option value="">Ordre par défaut</option>
+            <option value="name-asc">Nom : A - Z</option>
+            <option value="name-desc">Nom : Z - A</option>
+            <option value="price">Prix : du moins cher au plus cher</option>
+            <option value="price-desc">Prix : du plus cher au moins cher</option>
+            <option value="quantity">Quantité : croissante</option>
+            <option value="quantity-desc">Quantité : décroissante</option>
           </select>
 
           <div
@@ -159,7 +160,7 @@
         </div>
       </section>
 
-      <!-- Add Plant Modal -->
+      <!-- Fenêtre d'ajout d'une plante -->
 
       <div
         id="plant-modal"
@@ -168,10 +169,10 @@
         <div
           class="bg-white rounded-2xl p-6 md:p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl"
         >
-          <!-- Modal Header -->
+          <!-- En-tête de la fenêtre -->
 
           <div class="flex items-center justify-between mb-2">
-            <h2 class="text-2xl font-bold text-[#174D38]">Add Plant</h2>
+            <h2 class="text-2xl font-bold text-[#174D38]">Ajouter une plante</h2>
 
             <button
               type="button"
@@ -182,71 +183,71 @@
             </button>
           </div>
 
-          <p class="text-sm text-[#71816F] mb-6">Enter the plant information</p>
+          <p class="text-sm text-[#71816F] mb-6">Saisissez les informations de la plante</p>
 
-          <!-- Plant Form -->
+          <!-- Formulaire de la plante -->
 
           <form id="plant-form">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Plant Name -->
+              <!-- Nom de la plante -->
 
               <div>
                 <label
                   for="plant-name"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Plant name
+                  Nom de la plante
                 </label>
                 <input
                   type="text"
                   id="plant-name"
-                  placeholder="e.g. Basil"
+                  placeholder="Ex. : Basilic"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
 
-              <!-- Scientific Name -->
+              <!-- Nom scientifique -->
 
               <div>
                 <label
                   for="scientific-name"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Scientific Name
+                  Nom scientifique
                 </label>
                 <input
                   type="text"
                   id="scientific-name"
-                  placeholder="e.g. Ocimum basilicum"
+                  placeholder="Ex. : Ocimum basilicum"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
 
-              <!-- Category -->
+              <!-- Catégorie -->
 
               <div>
                 <label
                   for="plant-category"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Category
+                  Catégorie
                 </label>
 
                 <select
                   id="plant-category"
                   class="w-full mt-3 p-3 border border-[#D5DED1] rounded-lg"
                 >
-                  <option value="">Select category</option>
+                  <option value="">Sélectionner une catégorie</option>
                   <option value="Aromatique">Aromatique</option>
                   <option value="Plante d’intérieur">Plante d’intérieur</option>
                   <option value="Arbre fruitier">Arbre fruitier</option>
-                  <option value="Other">Other</option>
+                  <option value="Other">Autre</option>
                 </select>
 
                 <input
                   type="text"
                   id="custom-category"
-                  placeholder="Enter a new category"
+                  placeholder="Saisir une nouvelle catégorie"
                   class="hidden w-full mt-3 border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
@@ -265,7 +266,7 @@
                   id="plant-exposition"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 >
-                  <option value="">Select exposition</option>
+                  <option value="">Sélectionner une exposition</option>
                   <option value="Soleil">Soleil</option>
                   <option value="Mi-ombre">Mi-ombre</option>
                   <option value="Ombre">Ombre</option>
@@ -274,57 +275,57 @@
                 </select>
               </div>
 
-              <!-- Watering -->
+              <!-- Arrosage -->
 
               <div>
                 <label
                   for="plant-watering"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Watering
+                  Arrosage
                 </label>
                 <input
                   type="text"
                   id="plant-watering"
-                  placeholder="e.g. modere"
+                  placeholder="Ex. : Modéré"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
 
-              <!-- Price -->
+              <!-- Prix -->
 
               <div>
                 <label
                   for="plant-price"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Price (DH)
+                  Prix (DH)
                 </label>
                 <input
                   type="text"
                   id="plant-price"
                   min="0"
                   step="0.01"
-                  placeholder="e.g. 10"
+                  placeholder="Ex. : 10"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
 
-              <!-- Quantity -->
+              <!-- Quantité -->
 
               <div>
                 <label
                   for="plant-quantity"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Quantity
+                  Quantité
                 </label>
                 <input
                   type="text"
                   id="plant-quantity"
                   min="0"
                   step="1"
-                  placeholder="e.g. 50"
+                  placeholder="Ex. : 50"
                   class="w-full border border-[#DCE5D8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#43865C]"
                 />
               </div>
@@ -336,7 +337,7 @@
                   for="plant-image"
                   class="block text-sm font-medium text-[#203D2C] mb-2"
                 >
-                  Image URL
+                  URL de l'image
                 </label>
                 <input
                   type="url"
@@ -351,7 +352,7 @@
               type="submit"
               class="bg-[#174D38] text-white px-6 py-3 rounded-lg mt-6 hover:bg-[#43865C] transition-colors"
             >
-              Add Plant
+              Ajouter une plante
             </button>
           </form>
         </div>

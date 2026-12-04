@@ -3,7 +3,19 @@ import { getCityCoordinates, getWeather } from "./weather.js";
 
 // DATA
 
-const plants = await loadPlants();
+let plants;
+
+const savedPlants = localStorage.getItem("plants");
+
+if (savedPlants) {
+  plants = JSON.parse(savedPlants);
+} else {
+  plants = await loadPlants();
+}
+
+function savePlants() {
+  localStorage.setItem("plants", JSON.stringify(plants));
+}
 
 // ELEMENTS
 
@@ -96,10 +108,13 @@ function displayPlants(searchText = "") {
       <img src="${plant.image}" alt="${plant.name}" class="w-full h-48 object-cover rounded-lg mt-3">
       <p class="text-sm text-[#43865C] mt-3">${plant.category}</p>
       <p class="font-bold text-[#174D38] mt-2">${plant.price} DH</p>
-      <p class="text-sm text-[#43865C] mt-3">Quantity in stock: ${plant.quantity}</p>
-      ${lowStock ? '<p class="text-red-600 font-bold mt-2">Low stock!</p>' : ""}
-      <button type="button" data-id="${plant.id}" class="edit-plant-btn mt-4 w-full bg-[#174D38] text-white py-2 rounded-lg font-medium hover:bg-[#123D2D] transition">Edit Plant</button>
-      <button type="button" data-id="${plant.id}" class="delete-plant-btn mt-2 w-full bg-red-600 text-white py-2 rounded-lg font-medium hover:bg-red-700 transition">Delete Plant</button>
+      <p class="text-sm text-[#43865C] mt-3">Quantité en stock : ${plant.quantity}</p>
+      <p class="text-sm text-[#43865C] font-semibold underline">Arrosage : ${plant.watering}</p>
+      <p class="text-sm text-[#43865C] font-semibold underline">Exposition : ${plant.exposition}</p>
+
+      ${lowStock ? '<p class="text-red-600 font-bold mt-2">Stock faible !</p>' : ""}
+      <button type="button" data-id="${plant.id}" class="edit-plant-btn mt-4 w-full bg-[#174D38] text-white py-2 rounded-lg font-medium hover:bg-[#123D2D] transition">Modifier la plante</button>
+      <button type="button" data-id="${plant.id}" class="delete-plant-btn mt-2 w-full bg-red-600 text-white py-2 rounded-lg font-medium hover:bg-red-700 transition">Supprimer la plante</button>
     `;
 
     plantsContainer.appendChild(card);
@@ -149,11 +164,12 @@ function displayPlants(searchText = "") {
       );
 
       const confirmation = confirm(
-        "Are you sure you want to delete this plant?",
+        "Voulez-vous vraiment supprimer cette plante ?",
       );
 
       if (confirmation) {
         plants.splice(plantIndex, 1);
+        savePlants();
         displayPlants(searchInput.value.toLowerCase());
       }
     });
@@ -162,7 +178,7 @@ function displayPlants(searchText = "") {
   // EMPTY STATE
 
   if (foundPlants === 0) {
-    plantsContainer.innerHTML = "<p>No plants found!</p>";
+    plantsContainer.innerHTML = "<p>Aucune plante trouvée !</p>";
   }
 
   // UPDATE DASHBOARD
@@ -199,7 +215,7 @@ plantForm.addEventListener("submit", (e) => {
   const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
 
   if (!nameRegex.test(plantName)) {
-    alert("Please enter a valid plant name");
+    alert("Veuillez saisir un nom de plante valide.");
     return;
   }
 
@@ -209,7 +225,7 @@ plantForm.addEventListener("submit", (e) => {
   const scientificNameRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
 
   if (!scientificNameRegex.test(scientificName)) {
-    alert("Please enter a valid scientific name");
+    alert("Veuillez saisir un nom scientifique valide.");
     return;
   }
 
@@ -224,7 +240,7 @@ plantForm.addEventListener("submit", (e) => {
   }
 
   if (category === "") {
-    alert("Please enter a valid category");
+    alert("Veuillez saisir une catégorie valide.");
     return;
   }
 
@@ -237,12 +253,12 @@ plantForm.addEventListener("submit", (e) => {
   // VALIDATE PRICE + QUANTITY
 
   if (Number(price) <= 0) {
-    alert("Price must be greater than 0");
+    alert("Le prix doit être supérieur à 0.");
     return;
   }
 
   if (Number(quantity) < 0 || !Number.isInteger(Number(quantity))) {
-    alert("Quantity must be a whole number greater than or equal to 0");
+    alert("La quantité doit être un nombre entier supérieur ou égal à 0.");
     return;
   }
 
@@ -276,6 +292,7 @@ plantForm.addEventListener("submit", (e) => {
   } else {
     plants.push(newPlant);
   }
+  savePlants();
 
   // REFRESH + CLOSE MODAL
 
@@ -298,38 +315,64 @@ categorySelect.addEventListener("change", () => {
 
 // WEATHER
 
-searchWeatherBtn.addEventListener("click", async () => {
+async function searchWeather() {
   const cityName = cityInput.value.trim();
 
   if (cityName === "") {
-    weatherResult.textContent = "Please enter a city name.";
+    weatherResult.textContent = "Veuillez saisir le nom d'une ville.";
     return;
   }
 
-  weatherResult.textContent = "Loading weather...";
+  weatherResult.textContent = "Chargement de la météo...";
 
   try {
     const city = await getCityCoordinates(cityName);
 
     if (city === null) {
-      weatherResult.textContent = "City not found";
+      weatherResult.textContent = "Ville introuvable.";
       return;
     }
 
     const weather = await getWeather(city.latitude, city.longitude);
 
+    localStorage.setItem("weatherCity", cityName);
+
+    let advice;
+
+    if (weather.temperature_2m <= 2) {
+      advice = "Risque de gel : protégez les plantes sensibles.";
+    } else if (weather.temperature_2m >= 35) {
+      advice = "Forte chaleur : surveillez l'hydratation des plantes.";
+    } else if (weather.wind_speed_10m >= 40) {
+      advice = "Vent fort : protégez les jeunes plantes.";
+    } else if (weather.precipitation > 0) {
+      advice = "Risque de pluie : réduisez l'arrosage en extérieur.";
+    } else {
+      advice = "Conditions normales : continuez l'arrosage habituel.";
+    }
+
     weatherResult.innerHTML = `
       <h3 class="text-xl font-bold text-[#174D38]">${city.name}</h3>
-      <p>Temperature: ${weather.temperature_2m}°C</p>
-      <p>Wind speed: ${weather.wind_speed_10m} km/h</p>
-      <p>Precipitation: ${weather.precipitation} mm</p>
+      <p>Température : ${weather.temperature_2m}°C</p>
+      <p>Vitesse du vent : ${weather.wind_speed_10m} km/h</p>
+      <p>Précipitations : ${weather.precipitation} mm</p>
+      <span class="font-bold">${advice}</span>
     `;
   } catch (error) {
-    weatherResult.textContent = "Unable to load weather. Please try again.";
+    weatherResult.textContent = "Impossible de charger la météo. Veuillez réessayer.";
   }
-});
+}
 
-// SEARCH PLANTS
+searchWeatherBtn.addEventListener("click", searchWeather);
+
+// GET LAST CITY SEARCHED
+
+const savedCity = localStorage.getItem("weatherCity");
+
+if (savedCity) {
+  cityInput.value = savedCity;
+  searchWeather();
+} // SEARCH PLANTS
 
 searchInput.addEventListener("input", () => {
   const searchText = searchInput.value.toLowerCase();
